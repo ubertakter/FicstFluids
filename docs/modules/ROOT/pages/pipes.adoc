@@ -32,6 +32,7 @@ Two pipes snapped end to end, with no junction, lose nothing extra.
 
 So on a main line that feeds a row of machines, run the main straight through each junction and bring each machine's pipe off the side, not the other way round.
 A junction with only two pipes at a right angle is an elbow, and always costs a turn.
+So does a tee fed into its side and split both ways: no water goes straight across, so both streams turn.
 
 A junction built the wrong way often doesn't show at first.
 A machine keeps up with its own use well below its desired pressure (see xref:machines.adoc#_full_speed_comes_before_the_desired_pressure[Full speed comes before the desired pressure]), so the machines on the line still run at full speed; their buffers just sit a little lower.

@@ -4,14 +4,16 @@
 What changed for players in each release, newest first.
 If you are updating, read the *Known issues* of the release you are installing.
 
-== 0.2.3 (Beta 1), 2026-12-04
+== 0.2.3 (Beta 1), 2026-12-05
 
 === Changed
 
-* Pipeline junctions now know which of their ports face each other.
-Flow going straight through a junction loses less pressure than flow that turns a corner in it, and that is now decided by how the junction is built, not guessed from where the water goes.
-A tee's run is always its straight pair.
-A cross runs straight through the pair carrying the most flow.
+* Pipeline junctions now introduce losses to the system.
+Water that goes in one port and out the one straight across from it loses less pressure than water that turns a corner.
+Before, the mod guessed the straight path from the biggest flows alone, so a large flow turning a corner was sometimes charged as if it went straight.
+In a cross, the straight path is the pair of opposite ports with the most water going straight through.
+Where no water goes straight across (water fed into a tee's side and split both ways, water coming in both ends of a tee and out the side), every stream is charged a turn.
+A turn costs the same whether the junction's other pipes are missing, idle or carrying a trickle.
 A junction with only two pipes, straight across from each other, now costs a straight run instead of a turn.
 Lines with a big flow turning inside a junction lose more pressure than before: rotate the junction so the big flow goes straight through.
 See xref:pipes.adoc#_which_way_a_junction_faces[Which way a junction faces].
