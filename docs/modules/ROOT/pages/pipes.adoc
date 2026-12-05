@@ -24,6 +24,21 @@ The only hard cap in a network is a valve's flow limit.
 A Mk2 pipe loses far less to friction than a Mk1 at the same flow.
 Two pipes side by side split the flow, and each loses about a quarter as much.
 
+== Which way a junction faces
+
+Flow that goes straight through a pipeline junction loses little pressure.
+Flow that turns a corner inside one loses about three times as much.
+Two pipes snapped end to end, with no junction, lose nothing extra.
+
+So on a main line that feeds a row of machines, run the main straight through each junction and bring each machine's pipe off the side, not the other way round.
+A junction with only two pipes at a right angle is an elbow, and always costs a turn.
+So does a tee fed into its side and split both ways: no water goes straight across, so both streams turn.
+
+A junction built the wrong way often doesn't show at first.
+A machine keeps up with its own use well below its desired pressure (see xref:machines.adoc#_full_speed_comes_before_the_desired_pressure[Full speed comes before the desired pressure]), so the machines on the line still run at full speed; their buffers just sit a little lower.
+The lost pressure shows once the line is pushed harder, with more machines or a longer main, and then the machines farthest along run short first.
+To get the pressure back, rotate the junction so the big flow goes straight through, or add a pump ahead of the far machines.
+
 == Pressure needs a full pipe
 
 A liquid pipe gives no pressure until it is full.

@@ -33,6 +33,10 @@ During a start-up many of them are expected; see xref:starting-up.adoc#_what_the
 |===
 | Finding | Severity | What it means
 
+| "… meet here but aren't joined …"
+| Problem
+| Two ends touch but the game never connected them, so nothing flows between them. See <<_pipes_that_touch_but_arent_joined>>.
+
 | "… It draws nothing."
 | Problem; Warning if the machine isn't running
 | The inlet is at or below the pressure the machine needs to draw at all.
@@ -85,6 +89,20 @@ During a start-up many of them are expected; see xref:starting-up.adoc#_what_the
 | Warning
 | It neither takes from the network nor gives to it.
 |===
+
+=== Pipes that touch but aren't joined
+
+Sometimes the game leaves a pipe's end overlapping another pipe, pump, valve, tank or machine without snapping it on.
+It looks connected, but nothing flows across, and each side is a network of its own.
+
+The report checks for this across all networks.
+When two ends are within 30 cm of each other and neither is joined to anything, both networks get a Problem, listed first, at that spot.
+It is always a Problem, even before any machine runs short, because the line is broken.
+
+*To fix it,* dismantle the pipe and build it again so it snaps on.
+The finding's location is the spot where the two ends meet.
+
+NOTE: The check doesn't see pipe junctions, so a pipe left unjoined against a junction isn't reported.
 
 === The same pressure, different severities
 

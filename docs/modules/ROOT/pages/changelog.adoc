@@ -4,6 +4,40 @@
 What changed for players in each release, newest first.
 If you are updating, read the *Known issues* of the release you are installing.
 
+== 0.2.3 (Beta 1), 2026-12-05
+
+=== Changed
+
+* Pipeline junctions now introduce losses to the system.
+Water that goes in one port and out the one straight across from it loses less pressure than water that turns a corner.
+Before, the mod guessed the straight path from the biggest flows alone, so a large flow turning a corner was sometimes charged as if it went straight.
+In a cross, the straight path is the pair of opposite ports with the most water going straight through.
+Where no water goes straight across (water fed into a tee's side and split both ways, water coming in both ends of a tee and out the side), every stream is charged a turn.
+A turn costs the same whether the junction's other pipes are missing, idle or carrying a trickle.
+A junction with only two pipes, straight across from each other, now costs a straight run instead of a turn.
+Lines with a big flow turning inside a junction lose more pressure than before: rotate the junction so the big flow goes straight through.
+See xref:pipes.adoc#_which_way_a_junction_faces[Which way a junction faces].
+
+=== Fixed
+
+* A pumped line could get stuck just short of full after it was built or refilled, when its machines took all the water the pump brought.
+It then carried water with no pressure lost to pipe friction or to turns, so a pump could push more through a long or twisting line than it should.
+The line now fills and loses pressure as it should.
+
+== 0.2.2 (Beta 1), 2026-11-29
+
+=== Added
+
+* The network status report now finds two pipe ends that touch but aren't joined.
+The game sometimes leaves a pipe overlapping another's end without snapping on: it looks connected, but nothing flows, and each side is its own network.
+The report points to the spot on both networks and says to rebuild the pipe.
+See xref:report.adoc#_pipes_that_touch_but_arent_joined[Pipes that touch but aren't joined].
+
+=== Fixed
+
+* A Fluid Buffer that is full when an edit rebuilds its network no longer takes in flow it cannot hold.
+Before, a pump could show flow with every tank full, and that water was lost.
+
 == 0.2.1 (Beta 1), 2026-11-22
 
 First tester release.
